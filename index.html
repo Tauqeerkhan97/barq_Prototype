@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BARQ – Rides and ride sharing, launching in Mansehra</title>
+<meta name="description" content="BARQ: set your fare, choose your driver. Rides, bikes, rickshaws and shared seats. Launching in Mansehra, coming to all of Pakistan.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="logo.jpeg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="admin">
+  <div class="wrap">
+    <strong>Visitor analytics</strong> <span class="hint" id="anote"></span>
+    <div class="kpi">
+      <div><b id="k-now">0</b><span>Online now</span></div>
+      <div><b id="k-vis">0</b><span>Visits</span></div>
+      <div><b id="k-uni">0</b><span>Unique visitors</span></div>
+      <div><b id="k-avg">0s</b><span>Avg. time on site</span></div>
+    </div>
+    <div class="scroll"><table>
+      <thead><tr><th>Started</th><th>Time on site</th><th>Device</th><th>Came from</th><th>Sections and actions</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+  </div>
+</div>
+
+<div class="wrap">
+  <header>
+    <a class="logo" href="#top"><img src="logo.jpeg" alt="BARQ"></a>
+    <nav>
+      <a href="#services">Services</a>
+      <a href="#how">How it works</a>
+      <a href="#cities">Cities</a>
+      <a class="btn" href="#driver">Drive with us</a>
+    </nav>
+  </header>
+
+  <main id="top" data-sec="home">
+    <div class="hero">
+      <div>
+        <h1>Rides and shared seats at your price.</h1>
+        <p class="lead">Set your fare, get offers from drivers nearby, and pick the one you like. Launching first in Mansehra, then across Pakistan.</p>
+        <div class="stats">
+          <div>Mansehra<span>Live first</span></div>
+          <div>Pakistan<span>Rolling out nationwide</span></div>
+          <div>Cash<span>EasyPaisa and JazzCash soon</span></div>
+        </div>
+      </div>
+
+      <div class="panel" id="book">
+        <div class="tabs" role="group" aria-label="Service">
+          <button type="button" data-s="Ride" aria-pressed="true">Ride</button>
+          <button type="button" data-s="Bike" aria-pressed="false">Bike</button>
+          <button type="button" data-s="Rickshaw" aria-pressed="false">Rickshaw</button>
+          <button type="button" data-s="Sharing" aria-pressed="false">Sharing</button>
+        </div>
+        <label for="from">Pickup</label>
+        <input id="from" value="Mansehra Bus Stand" autocomplete="off">
+        <label for="to">Destination</label>
+        <input id="to" value="Shinkiari" autocomplete="off">
+        <div id="seatbox" hidden>
+          <label for="seats">Seats needed</label>
+          <select id="seats"><option>1</option><option>2</option><option>3</option></select>
+        </div>
+        <label for="fare" id="farelbl">Your fare (PKR)</label>
+        <div class="fare">
+          <button type="button" id="minus" aria-label="Lower fare">−</button>
+          <input id="fare" type="number" value="400" min="30" step="10" inputmode="numeric">
+          <button type="button" id="plus" aria-label="Raise fare">+</button>
+        </div>
+        <p class="hint">Higher fares get offers faster.</p>
+        <button class="btn" id="go" type="button">Find a driver</button>
+        <p class="hint" id="status" role="status" aria-live="polite"></p>
+        <div class="offers" id="offers"></div>
+      </div>
+    </div>
+  </main>
+
+  <section id="services" data-sec="services">
+    <h2 class="t">Transport and sharing options</h2>
+    <div class="grid">
+      <div class="box"><h3>Ride</h3><p>Private car for you and your family.</p></div>
+      <div class="box"><h3>Bike</h3><p>Quickest way through bazaar traffic.</p></div>
+      <div class="box"><h3>Rickshaw</h3><p>Low-cost short trips around town.</p></div>
+      <div class="box"><h3>Sharing</h3><p>Share a car with others on the same route and split the fare.</p></div>
+    </div>
+  </section>
+
+  <section id="how" data-sec="how">
+    <h2 class="t">How to book a ride</h2>
+    <ol class="steps grid g3">
+      <li class="box"><h3>Enter your trip</h3><p>Write pickup and destination, then choose Ride, Bike, Rickshaw or Sharing.</p></li>
+      <li class="box"><h3>Name your price</h3><p>Send your offer to drivers in your area.</p></li>
+      <li class="box"><h3>Choose a driver</h3><p>Check each driver's rating, vehicle and arrival time before you accept.</p></li>
+    </ol>
+  </section>
+
+  <section data-sec="pay">
+    <h2 class="t">Payment methods</h2>
+    <span class="pill live">Cash</span>
+    <span class="pill">EasyPaisa (coming soon)</span>
+    <span class="pill">JazzCash (coming soon)</span>
+  </section>
+
+  <section data-sec="routes">
+    <h2 class="t">Popular routes from Mansehra</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>Route</th><th>Distance</th><th>Sample fare (PKR)</th></tr></thead>
+      <tbody>
+        <tr><td>Mansehra to Shinkiari</td><td>~15 km</td><td>from 350</td></tr>
+        <tr><td>Mansehra to Balakot</td><td>~40 km</td><td>from 900</td></tr>
+        <tr><td>Mansehra to Abbottabad</td><td>~25 km</td><td>from 600</td></tr>
+        <tr><td>Mansehra to Naran (shared seat)</td><td>~110 km</td><td>from 1,200 per seat</td></tr>
+      </tbody>
+    </table></div>
+    <p class="hint">Sample fares for illustration. Final price is whatever you and the driver agree.</p>
+  </section>
+
+  <section id="cities" data-sec="cities">
+    <h2 class="t">Starting in Mansehra, going nationwide</h2>
+    <span class="pill live">Mansehra · Live</span>
+    <span class="pill">Abbottabad</span><span class="pill">Haripur</span><span class="pill">Islamabad</span>
+    <span class="pill">Rawalpindi</span><span class="pill">Peshawar</span><span class="pill">Lahore</span><span class="pill">Karachi</span>
+  </section>
+
+  <section data-sec="faq">
+    <h2 class="t">Questions</h2>
+    <details><summary>Is BARQ available in Mansehra?</summary><p>Yes. Mansehra is our first city. More cities follow across Pakistan.</p></details>
+    <details><summary>How is the fare decided?</summary><p>You offer a price and drivers accept it or reply with their own. You choose.</p></details>
+    <details><summary>What is Sharing?</summary><p>You book a seat in a car going your way and split the fare with other riders.</p></details>
+    <details><summary>How do I pay?</summary><p>Cash for now. Mobile wallets are planned.</p></details>
+  </section>
+
+  <section id="driver" data-sec="driver" class="nolines">
+    <div class="drive">
+      <div><h2>Have a vehicle? Start earning.</h2><p>Accept rides at fares you like and choose when you work.</p></div>
+      <a class="btn dark" href="#driver" id="apply">Apply as a driver</a>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 BARQ</span>
+    <span>Help · Privacy · Terms</span>
+  </footer>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

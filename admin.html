@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BARQ – Admin</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap" style="padding-top:20px;padding-bottom:40px">
+  <a class="logo" href="index.html"><img src="logo.jpeg" alt="BARQ"></a>
+  <h1 style="font-size:2rem;margin:16px 0 4px">Visitor analytics</h1>
+  <p class="hint" id="msg">Enter your admin key to see visitors.</p>
+
+  <form id="f" style="display:flex;gap:8px;max-width:420px;margin:14px 0">
+    <input id="key" type="password" placeholder="Admin key" autocomplete="current-password">
+    <button class="btn" type="submit" style="width:auto;margin:0">Open</button>
+  </form>
+
+  <div id="out" hidden>
+    <div class="kpi">
+      <div><b id="k-now">0</b><span>Online now</span></div>
+      <div><b id="k-today">0</b><span>Visits today</span></div>
+      <div><b id="k-vis">0</b><span>Total visits</span></div>
+      <div><b id="k-avg">0s</b><span>Avg. time on site</span></div>
+    </div>
+    <p class="hint">Unique visitors: <b id="k-uni">0</b> · Mobile: <b id="k-mob">0</b> · Desktop: <b id="k-desk">0</b> · Searches: <b id="k-se">0</b> · Accepted: <b id="k-ac">0</b> · Driver applications: <b id="k-dr">0</b></p>
+    <div class="scroll"><table>
+      <thead><tr><th>Started</th><th>Time on site</th><th>Device</th><th>Came from</th><th>Sections and actions</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var $ = function (i) { return document.getElementById(i); };
+  var key = sessionStorage.getItem("barq_key") || "", timer = null;
+  function fmt(s) { s = Math.round(s); return s < 60 ? s + "s" : Math.floor(s / 60) + "m " + (s % 60) + "s"; }
+  function count(v, word) { return v.filter(function (x) { return (x.ev || "").indexOf(word) > -1; }).length; }
+
+  function load() {
+    fetch("/api/visits?key=" + encodeURIComponent(key), { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("bad"); return r.json(); })
+      .then(function (v) {
+        sessionStorage.setItem("barq_key", key);
+        $("out").hidden = false; $("f").hidden = true;
+        $("msg").textContent = "Updates every 5 seconds.";
+        v.sort(function (a, b) { return b.start - a.start; });
+        var now = Date.now(), midnight = new Date().setHours(0, 0, 0, 0), uniq = {}, tot = 0, on = 0, today = 0, mob = 0;
+        v.forEach(function (x) {
+          uniq[x.vid] = 1; tot += x.secs || 0;
+          if (now - x.last < 25000) on++;
+          if (x.start >= midnight) today++;
+          if (x.dev === "Mobile") mob++;
+        });
+        $("k-now").textContent = on; $("k-today").textContent = today; $("k-vis").textContent = v.length;
+        $("k-avg").textContent = fmt(v.length ? tot / v.length : 0);
+        $("k-uni").textContent = Object.keys(uniq).length;
+        $("k-mob").textContent = mob; $("k-desk").textContent = v.length - mob;
+        $("k-se").textContent = count(v, "search_"); $("k-ac").textContent = count(v, "accept_"); $("k-dr").textContent = count(v, "driver_apply");
+        var tb = $("rows"); tb.textContent = "";
+        v.slice(0, 100).forEach(function (x) {
+          var tr = document.createElement("tr");
+          [new Date(x.start).toLocaleString(), fmt(x.secs || 0), x.dev, x.ref, (x.sec || "") + (x.ev ? " | actions: " + x.ev : "")]
+            .forEach(function (t) { var td = document.createElement("td"); td.textContent = t; tr.append(td); });
+          tb.append(tr);
+        });
+        clearTimeout(timer); timer = setTimeout(load, 5000);
+      })
+      .catch(function () {
+        sessionStorage.removeItem("barq_key");
+        $("out").hidden = true; $("f").hidden = false;
+        $("msg").textContent = "Wrong key, or the server is not running.";
+      });
+  }
+  $("f").onsubmit = function (e) { e.preventDefault(); key = $("key").value; load(); };
+  if (key) load();
+})();
+</script>
+</body>
+</html>
